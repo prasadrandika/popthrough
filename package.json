@@ -1,0 +1,12 @@
+{
+  "name": "popthrough",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tiny dancer jumps out of your computer screen; you see her, and pick her up, through your phone.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Randika Prasad",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@noble/curves": "2.5.2", "@noble/hashes": "2.5.1", "qrcode-generator": "2.0.4", "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.28.2", "ws": "8.23.4" }
+}
