@@ -1,0 +1,5 @@
+// A minimal local Nostr relay for the tests: checks signatures, passes events on, stores nothing.
+import { WebSocketServer } from 'ws'; import { schnorr } from '@noble/curves/secp256k1.js'; import { sha256 } from '@noble/hashes/sha2.js'; import { hexToBytes, bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
+const s = new WebSocketServer({ port: 9777 }), subs = new Map(); let n = 0, bad = 0;
+s.on('connection', w => { w.on('close', () => subs.delete(w)); w.on('message', d => { const m = JSON.parse(d); if (m[0] === 'REQ') { subs.set(w, m); w.send(JSON.stringify(['EOSE', m[1]])); } if (m[0] === 'EVENT') { const e = m[1], id = bytesToHex(sha256(utf8ToBytes(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content])))), ok = id === e.id && schnorr.verify(hexToBytes(e.sig), hexToBytes(id), hexToBytes(e.pubkey)); ok ? n++ : bad++; w.send(JSON.stringify(['OK', e.id, ok, ''])); if (ok) for (const [c, r] of subs) if (r[2].kinds.includes(e.kind) && r[2]['#t'].includes(e.tags[0][1])) c.send(JSON.stringify(['EVENT', r[1], e])); } }); });
+process.on('SIGTERM', () => { console.log('relay: good events', n, 'bad', bad); process.exit(); });
