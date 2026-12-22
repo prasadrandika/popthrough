@@ -19,7 +19,11 @@ const relays = stats && location.hostname === '127.0.0.1' && new URLSearchParams
 if (key) openLink(key, m => { heard = performance.now(); hear(m); if (!hand) greeted(); }, relays ? [relays] : undefined).then(s => { sender = s; if (hand) net.send({ k: 'hi' }); }).catch(() => {});
 
 let greeted = () => {};
-if (hand) {
+const can3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+if (!can3d) {
+  $('start').hidden = false; $('poster').hidden = $('go').hidden = $('haslink').hidden = true;
+  $('msg').textContent = 'This browser cannot draw 3D graphics (WebGL is off or missing). Try another browser, or turn on hardware acceleration in its settings.';
+} else if (hand) {
   $('start').hidden = false; $('nolink').hidden = !!key; $('haslink').hidden = !key;
   poster();
   $('go').onclick = () => { stopPoster = true; phone({ ...net, stats, say: s => { $('msg').textContent = s; } }); };

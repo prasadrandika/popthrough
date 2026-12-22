@@ -18,6 +18,7 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:0;bo
 button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 #start{min-height:100dvh;background:var(--red);display:grid;grid-template-rows:minmax(220px,1fr) auto;padding:0 22px calc(20px + env(safe-area-inset-bottom))}
 #poster{width:100%;height:100%;min-height:220px}
+#start:has(#poster[hidden]){grid-template-rows:1fr;align-items:center}
 #start>div{max-width:480px;width:100%;margin:0 auto}
 #go{width:100%;min-height:60px;font-size:20px;border-radius:16px}
 #msg{font-weight:600;margin:12px 0 0}.small{font-size:15px;margin:14px 0 0}
